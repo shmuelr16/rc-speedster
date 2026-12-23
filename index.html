@@ -206,9 +206,7 @@ function build(data){
   /* parts are stored with their own axes swapped the same way as the car's, so undo that first */
   const un=new T.Matrix4().makeRotationX(Math.PI/2),g=new T.Group(),h=new T.Group();g.applyMatrix4(bas.clone().multiply(un));h.applyMatrix4(bas.clone().multiply(un));sp.add(g);st.add(h);
   put('tire_'+f,g,1);put('rim_'+f,g);put('disc_'+f,g);put('caliper_'+f,h);wheels.push({st,sp,front:f=='fl',r:y*K})}
- /* camera pod and whip antenna */
- const cam=piv(0,770,-640),bx=(w,h,d,m,x,y,z)=>add(new T.BoxGeometry(w,h,d),m,x,y,z,{to:cam});bx(70,190,60,mk.bronze,0,80,0);bx(230,170,190,mk.black,0,250,0);const ln=add(new T.CylinderGeometry(66,74,90,28),mk.steel,0,250,130,{to:cam});ln.rotation.x=Math.PI/2;const gl=add(new T.SphereGeometry(56,20,12),M({color:0x10202a,roughness:.02,metalness:.6}),0,250,150,{to:cam});gl.scale.z=.6;
- const led=add(new T.SphereGeometry(16,10,8),M({color:0xff2a1c,emissive:0xff2a1c,emissiveIntensity:3}),80,310,96,{to:cam});led.castShadow=false;
+ /* whip antenna */
  const an=piv(-520,840,-1880);add(new T.CylinderGeometry(6,12,1500,8),mk.black,0,750,0,{to:an});const fl=new T.Shape([new T.Vector2(0,0),new T.Vector2(0,300),new T.Vector2(-430,150)]);const fm=new T.Mesh(new T.ShapeGeometry(fl),M({color:0xf26a21,side:T.DoubleSide,roughness:.8}));fm.rotation.y=-Math.PI/2;fm.position.y=1190;an.add(fm);S.userData.an=an;
  car.traverse(o=>{o.frustumCulled=false});
 }
